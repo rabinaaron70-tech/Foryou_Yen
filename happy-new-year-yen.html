@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy new year Yen!!!</title>
+<meta name="claude:search" content="A digital New Year letter for Yen. Tap to open the letter, with swaying lilies and falling petals on a night sky.">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;--sky:#1b1a45;--deep:#0e2a3d;--paper:#fff7ee;--ink:#3b2244;--pink:#ff8fb1;--gold:#ffd166;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:inherit;margin:0}
+html,body{height:100%}
+body{background:linear-gradient(var(--sky),var(--deep));color:var(--paper);font-family:Fraunces,Georgia,serif;overflow-x:hidden}
+main{position:relative;z-index:2;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:32px 20px 170px;text-align:center}
+h1{font-size:clamp(2rem,9vw,3.6rem);font-weight:500;line-height:1.15;text-shadow:0 0 24px #ff8fb188}
+button{font:inherit;font-size:1.1rem;background:var(--gold);color:var(--ink);border:0;border-radius:40px;padding:14px 28px;cursor:pointer}
+article{background:var(--paper);color:var(--ink);font:600 1.6rem/1.35 Caveat,cursive;max-width:420px;padding:28px 24px;border-radius:6px;text-align:left;animation:open .8s ease}
+article p+p{margin-top:14px}
+article[hidden]{display:none}
+@keyframes open{from{opacity:0;transform:scaleY(.2)}}
+#garden{position:fixed;inset:auto 0 0;height:190px;display:flex;justify-content:space-around;align-items:flex-end;pointer-events:none}
+.f{width:3px;background:#5fbf8a;position:relative;transform-origin:bottom;animation:sway 3.5s ease-in-out infinite alternate}
+.f svg{position:absolute;top:-45px;left:-39px;width:80px;height:80px;overflow:visible}
+@keyframes sway{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+.petal{position:fixed;top:-20px;width:12px;height:16px;border-radius:80% 0;background:var(--pink);opacity:.8;animation:fall linear infinite;pointer-events:none}
+@keyframes fall{to{transform:translate(60px,110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.f,.petal{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Happy new year Yen!!!</h1>
+<button id="open">Open your letter</button>
+<article id="letter" hidden>
+<p>Hi Yen,</p>
+<p>Before the year ends, I just want to say I’m really glad I got to know you.</p>
+<p>I hope 2027 brings you lots of happiness, good health, and reasons to smile. And I hope I get to see many of those smiles.</p>
+<p>Happy new year!</p>
+<p>— Aaron</p>
+</article>
+</main>
+<div id="garden" aria-hidden="true"></div>
+<script>
+const g=document.getElementById('garden'),colors=['#ffffff','#ffb3cc','#fff3f7','#ff9dbd'];
+[90,135,75,150,105,120,85].forEach((h,n)=>{
+  const f=document.createElement('div');f.className='f';
+  f.style.cssText=`height:${h}px;animation-delay:-${n*.6}s;--c:${colors[n%4]}`;
+  const c=colors[n%4];
+  f.innerHTML='<svg viewBox="-50 -50 100 100">'
+    +[0,120,240,60,180,300].map(a=>`<path transform="rotate(${a})" d="M0 0C-20-12-15-34 0-48C15-34 20-12 0 0Z" fill="${c}" stroke="#d9668c"/><path transform="rotate(${a})" d="M0-4V-30" stroke="#d9668c" stroke-width="1.5"/>`).join('')
+    +[20,90,160,230,310].map(a=>`<g transform="rotate(${a})"><path d="M0 0Q6-14 0-27" fill="none" stroke="#c8e6a0" stroke-width="1.5"/><ellipse cy="-28" rx="4" ry="2" fill="#c9721e"/></g>`).join('')
+    +'</svg>';
+  g.appendChild(f);
+});
+for(let n=0;n<18;n++){
+  const p=document.createElement('span');p.className='petal';
+  p.style.cssText=`left:${Math.random()*100}%;animation-duration:${7+Math.random()*7}s;animation-delay:-${Math.random()*12}s`;
+  document.body.appendChild(p);
+}
+document.getElementById('open').onclick=e=>{document.getElementById('letter').hidden=false;e.target.remove()};
+</script>
+</body>
+</html>
