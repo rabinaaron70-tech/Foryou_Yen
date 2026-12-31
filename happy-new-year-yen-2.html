@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy new year Yen!!!</title>
+<meta name="description" content="Open me 🌷">
+<meta property="og:description" content="Open me 🌷">
+<meta name="claude:search" content="A digital New Year letter for Yen. Tap to open the letter, with swaying lilies and falling petals on a night sky.">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;--sky:#1b1a45;--deep:#0e2a3d;--paper:#fff7ee;--ink:#3b2244;--pink:#ff8fb1;--gold:#ffd166;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:inherit;margin:0}
+html,body{height:100%}
+body{background:linear-gradient(var(--sky),var(--deep));color:var(--paper);font-family:Fraunces,Georgia,serif;overflow-x:hidden}
+main{position:relative;z-index:2;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:32px 20px 240px;text-align:center}
+h1{font-size:clamp(2rem,9vw,3.6rem);font-weight:500;line-height:1.15;text-shadow:0 0 24px #ff8fb188}
+button{font:inherit;font-size:1.1rem;background:var(--gold);color:var(--ink);border:0;border-radius:40px;padding:14px 28px;cursor:pointer}
+article{background:var(--paper);color:var(--ink);font:600 1.6rem/1.35 Caveat,cursive;max-width:420px;padding:28px 24px;border-radius:6px;text-align:left;animation:open .8s ease}
+article p+p{margin-top:14px}
+article[hidden]{display:none}
+@keyframes open{from{opacity:0;transform:scaleY(.2)}}
+#garden{position:fixed;inset:auto 0 0;height:240px;display:flex;justify-content:space-around;align-items:flex-end;pointer-events:none}
+.f{width:3px;background:#5fbf8a;position:relative;transform-origin:bottom;animation:sway 3.5s ease-in-out infinite alternate}
+.f svg{position:absolute;top:-75px;left:-74px;width:150px;height:150px;overflow:visible;transform:rotateX(28deg);filter:drop-shadow(0 6px 6px #0008)}
+.f::before,.f::after{content:"";position:absolute;bottom:18%;left:2px;width:13px;height:60%;border-radius:100% 0;background:linear-gradient(#7fce98,#2f7a55);transform-origin:bottom left;transform:rotate(24deg)}
+.f::after{left:-12px;height:45%;border-radius:0 100%;transform-origin:bottom right;transform:rotate(-30deg)}
+@keyframes sway{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+.petal{position:fixed;top:-20px;width:12px;height:16px;border-radius:80% 0;background:var(--pink);opacity:.8;animation:fall linear infinite;pointer-events:none}
+@keyframes fall{to{transform:translate(60px,110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.f,.petal{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Happy new year Yen!!!</h1>
+<button id="open">Open your letter</button>
+<article id="letter" hidden>
+<p>Hi Yen,</p>
+<p>Before the year ends, I just want to say I’m really glad I got to know you.</p>
+<p>I hope 2027 brings you lots of happiness, good health, and reasons to smile. And I hope I get to see many of those smiles.</p>
+<p>Happy new year!</p>
+<p>— Aaron</p>
+</article>
+</main>
+<div id="garden" aria-hidden="true"></div>
+<script>
+const g=document.getElementById('garden'),colors=['#e83e7e','#f06a9b','#d92c6c','#f585ae'];
+[95,145,80,155,105].forEach((h,n)=>{
+  const f=document.createElement('div');f.className='f';
+  f.style.cssText=`height:${h}px;animation-delay:-${n*.6}s;--c:${colors[n%4]}`;
+  const c=colors[n%4],id='p'+n;
+  const petal=(a,w)=>`<g transform="rotate(${a}) scale(${w},1)"><path d="M0 0C-6-9-18-24-10-37Q-4-42 0-51Q4-42 10-37C18-24 6-9 0 0Z" fill="url(#${id})" stroke="#fff3f6" stroke-width=".9"/><path d="M0 0C-6-9-18-24-10-37Q-4-42 0-51Q-3-25 0 0Z" fill="#5a0022" opacity=".16"/><path d="M0-3Q2-24 0-46" fill="none" stroke="#b9d68a" stroke-width="1.3" opacity=".8"/><path d="M-1-8Q-7-22-6-34M1-8Q7-22 6-34" fill="none" stroke="#d4809f" stroke-width=".4" opacity=".6"/>`
+    +[[-4,-15],[3,-18],[-2,-22],[5,-13],[-6,-21],[2,-26],[6,-24],[-8,-27],[4,-31],[-3,-29],[8,-19],[-7,-16]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r=".8" fill="#9c2f58"/>`).join('')+'</g>';
+  f.innerHTML=`<svg viewBox="-55 -55 110 110"><defs><radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="50"><stop offset="0" stop-color="#c5db72"/><stop offset=".22" stop-color="#9e0f45"/><stop offset=".55" stop-color="${c}"/><stop offset=".82" stop-color="#f9c9da"/><stop offset="1" stop-color="#fff"/></radialGradient></defs>`
+    +[60,180,300].map(a=>petal(a,.8)).join('')+[0,120,240].map(a=>petal(a,1.1)).join('')
+    +[[-16,-22],[-3,-30],[13,-25],[22,-8],[-22,-5],[8,12]].map(p=>`<path d="M0 0Q${p[0]*.2} ${p[1]*.8} ${p[0]} ${p[1]}" fill="none" stroke="#dcedb0" stroke-width="1.2"/><ellipse cx="${p[0]}" cy="${p[1]}" rx="4.5" ry="1.8" fill="#8a3b12" transform="rotate(${p[0]*3} ${p[0]} ${p[1]})"/>`).join('')
+    +'<circle r="3" fill="#a9c766"/></svg>';
+  g.appendChild(f);
+});
+for(let n=0;n<18;n++){
+  const p=document.createElement('span');p.className='petal';
+  p.style.cssText=`left:${Math.random()*100}%;animation-duration:${7+Math.random()*7}s;animation-delay:-${Math.random()*12}s`;
+  document.body.appendChild(p);
+}
+document.getElementById('open').onclick=e=>{document.getElementById('letter').hidden=false;e.target.remove()};
+</script>
+</body>
+</html>
